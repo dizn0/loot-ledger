@@ -1,52 +1,57 @@
 # loot ledger
 
-loot split calculator for YunaMS expedition bosses. enter what dropped and how many people are in the run, and it splits the loot by share value so everyone gets a fair cut.
+splits boss loot fairly for YunaMS expedition runs. put in what dropped and how many people ran, and it tells you what each person gets.
 
-## live on yuna.ms
+> [!IMPORTANT]
+> **live on YunaMS: [yuna.ms/loot-ledger](https://yuna.ms/loot-ledger)**
+>
+> YunaMS adapted this tool for their own website, and credits it on the page: "Adapted from the Loot Ledger tool by @dizno."
 
-**→ [yuna.ms/loot-ledger](https://yuna.ms/loot-ledger)**
+[![a pink bean run in the original calculator](docs/preview.png)](https://yuna.ms/loot-ledger)
 
-YunaMS adapted this tool and hosts it on their official site, credited on the page: "Adapted from the Loot Ledger tool by @dizno."
+the picture is the original version from this repo, still up at [dizn0.github.io/loot-ledger](https://dizn0.github.io/loot-ledger/). here, 6 people split 8 shares: everyone gets 1, and the 2 left over go to the top rollers.
 
-the original version from this repo is still up at [dizn0.github.io/loot-ledger](https://dizn0.github.io/loot-ledger/). everything below is about that one.
+| boss | ready? | how loot is counted |
+|---|---|---|
+| pink bean | yes | in rock of time: 1 share = 1 rock |
+| empress cygnus | yes | off scrolls and diamonds |
+| magnus | coming soon | |
+| lotus | coming soon | |
 
-## bosses
+## how the split works
 
-- pink bean
-- empress cygnus
-- magnus (coming soon)
-- lotus (coming soon)
+| step | what happens |
+|---|---|
+| 1. the biggest items | blessings, perfect pendant, timeless moonlight and maple warrior 30 are rolled first. whoever wins one sits out the rest. |
+| 2. everything else | each item is worth a set number of shares. the shares are added up and divided evenly between everyone still in. |
+| 3. share it | the share button makes a results card you can drop into discord. |
 
-## how it works
-
-- every item is worth a set number of shares (the diamond badge). the tool adds up all the shares and divides them evenly among the players still in the roll.
-- top-tier single-roll items (explorer's/cygnus' blessing, perfect pendant, timeless moonlight, maple warrior 30) are rolled on their own first, and those winners sit out the rest.
-- pink bean shares are counted in rock of time (1 point = 1 RoT). empress is valued off scrolls and diamonds.
-- hover the (i) next to any item for what it is and how its share value was set.
-- the share button builds a results card you can drop straight into discord.
-
-loot distribution is ultimately the host's call. the tiers are a guide, and the in-app explainer covers the common alternatives (single roll for everything, flat split, etc.).
+hover the (i) next to an item to see why it's worth that much. the host always has the final say, so treat the shares as a guide.
 
 ## prices
 
-item values are 7-day market averages from [yuna.ms/market](https://yuna.ms/market), refreshed hourly by a github action.
+prices are 7-day averages from [yuna.ms/market](https://yuna.ms/market), checked every hour. items with no steady price, like "any weapon", are left without one on purpose.
 
-- `prices.json` - latest values. seeded with estimates so the page shows prices right away, even before the first run.
-- `scripts/fetch_prices.py` - reads each item's market page and pulls its average price.
-- `.github/workflows/update-prices.yml` - runs the scraper hourly and commits any changes back.
+<details>
+<summary><b>for developers: files, adding a price, running it</b></summary>
 
-to add or fix a priced item, open its page on yuna.ms/market, copy the number from the url (`yuna.ms/market/<id>`), and add it to `TARGETS` in `scripts/fetch_prices.py`. category items (any weapon, glove, etc.) and items with no stable market are left unpriced on purpose and valued off rock of time instead.
+| file | what it does |
+|---|---|
+| `index.html` | the whole app in one file, no build step |
+| `prices.json` | the latest prices, seeded with estimates |
+| `scripts/fetch_prices.py` | reads the prices from the market pages |
+| `.github/workflows/update-prices.yml` | runs that script every hour and saves the result |
 
-## running it
+**to add or fix a price:** open the item on yuna.ms/market, copy the number from the url (`yuna.ms/market/<id>`), and add it to `TARGETS` in `scripts/fetch_prices.py`.
 
-no build step. `index.html` is one file with everything inlined.
+**to run it:** start a local server, then open http://localhost:8000. opening the file directly only shows the estimates, because browsers block it from loading prices.
 
 ```
 python -m http.server
 ```
 
-then visit http://localhost:8000. opening the file with `file://` only shows the seed estimates, since browsers block local fetches.
+</details>
 
 ## credits
 
-built by [dizno](https://yuna.ms/forum/index.php?members/dizno.2863/) with the help of fable 5. loot-split idea inspired by [tzei](https://yuna.ms/forum/index.php?members/tzei.2311/)'s in-house tool.
+built by [dizno](https://yuna.ms/forum/index.php?members/dizno.2863/) with the help of fable 5. the idea came from [tzei](https://yuna.ms/forum/index.php?members/tzei.2311/)'s in-house tool.
